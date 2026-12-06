@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.validator.constraints.br.CPF;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 
 @Entity
@@ -31,6 +33,8 @@ public class Pescador {
     private Endereco endereco;
 
     private String observacao;
+
+    private LocalDateTime dataCadastro;
 
     @OneToMany(mappedBy = "pescador", cascade = CascadeType.ALL)
     private List<Parcela> parcelas = new ArrayList<>();

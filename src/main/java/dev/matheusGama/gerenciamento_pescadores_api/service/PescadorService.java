@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -54,6 +55,7 @@ public class PescadorService {
                 pescador.getContato(),
                 pescador.getObservacao(),
                 enderecoResponse,
+                pescador.getDataCadastro(),
                 parcelas
         );
     }
@@ -77,6 +79,7 @@ public class PescadorService {
         pescador.setCpf(request.cpf());
         pescador.setContato(request.contato());
         pescador.setObservacao(request.observacao());
+        pescador.setDataCadastro(LocalDateTime.now());
 
         Endereco endereco = new Endereco();
 

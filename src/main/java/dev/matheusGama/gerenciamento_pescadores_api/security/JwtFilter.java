@@ -48,12 +48,6 @@ public class JwtFilter extends OncePerRequestFilter {
                                     new RuntimeException("Erro ao buscar usuario.")
                             );
 
-                    var authorities = List.of(
-                            new SimpleGrantedAuthority(
-                                    "ROLE_" + usuario.getRole().getRole()
-                            )
-                    );
-
                     CustomUserDetails userDetails =
                             new CustomUserDetails(usuario);
 
@@ -61,7 +55,7 @@ public class JwtFilter extends OncePerRequestFilter {
                             new UsernamePasswordAuthenticationToken(
                                     userDetails,
                                     null,
-                                    authorities
+                                    userDetails.getAuthorities()
                             );
 
                     SecurityContextHolder.getContext()
