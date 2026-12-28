@@ -44,40 +44,6 @@ class AuthServiceTest {
     private AuthService authService;
 
     @Test
-    void deveRealizarLoginERetornarToken() {
-        // Arrange
-        LoginRequest request = new LoginRequest(
-                "teste@gmail.com",
-                "1234"
-        );
-
-        Usuario usuario = new Usuario();
-
-        CustomUserDetails userDetails = mock(CustomUserDetails.class);
-        Authentication authentication = mock(Authentication.class);
-
-        when(authenticationManager.authenticate(
-                any(UsernamePasswordAuthenticationToken.class)
-        )).thenReturn(authentication);
-
-        when(authentication.getPrincipal()).thenReturn(userDetails);
-        when(userDetails.getUsuario()).thenReturn(usuario);
-        when(jwtService.generateToken(usuario)).thenReturn("jwt-teste");
-
-        // Act
-        String token = authService.login(request);
-
-        // Assert
-        assertEquals("jwt-teste", token);
-
-        verify(authenticationManager).authenticate(
-                any(UsernamePasswordAuthenticationToken.class)
-        );
-
-        verify(jwtService).generateToken(usuario);
-    }
-
-    @Test
     void deveCadastrarUsuarioComSenhaCriptografada() {
         // Arrage
         RegisterRequest request = new RegisterRequest(

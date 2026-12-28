@@ -32,10 +32,10 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody @Valid LoginRequest loginRequest) {
-        String token = authService.login(loginRequest);
+        LoginResponse response = authService.login(loginRequest);
 
         ResponseCookie cookie = ResponseCookie
-                .from("access_token", token)
+                .from("access_token", response.token())
                 .httpOnly(true)
                 .secure(false)
                 .sameSite("Lax")
@@ -45,7 +45,7 @@ public class AuthController {
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
-                .body(new LoginResponse("Login realizado com sucesso."));
+                .body(response);
     }
 
     @PostMapping("/logout")

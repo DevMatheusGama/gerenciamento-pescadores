@@ -19,7 +19,8 @@ public class UsuarioService {
                         usuario.getId(),
                         usuario.getName(),
                         usuario.getEmail(),
-                        usuario.getRole().toString()
+                        usuario.getUltimoAcesso(),
+                        List.of(usuario.getRole().toString())
                 ))
                 .toList();
     }

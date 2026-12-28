@@ -2,6 +2,7 @@ package dev.matheusGama.gerenciamento_pescadores_api.service;
 
 import dev.matheusGama.gerenciamento_pescadores_api.dto.request.LoginRequest;
 import dev.matheusGama.gerenciamento_pescadores_api.dto.request.RegisterRequest;
+import dev.matheusGama.gerenciamento_pescadores_api.dto.response.LoginResponse;
 import dev.matheusGama.gerenciamento_pescadores_api.dto.response.RegisterResponse;
 import dev.matheusGama.gerenciamento_pescadores_api.entity.Usuario;
 import dev.matheusGama.gerenciamento_pescadores_api.repository.UsuarioRepository;
@@ -10,8 +11,12 @@ import dev.matheusGama.gerenciamento_pescadores_api.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.Instant;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -39,12 +44,22 @@ public class AuthService {
         );
     }
 
-    public String login(LoginRequest request) {
+    public LoginResponse login(LoginRequest request) {
         var usernamePassword = new UsernamePasswordAuthenticationToken(request.email(), request.password());
         var auth = authenticationManager.authenticate(usernamePassword);
 
         CustomUserDetails userDetails = (CustomUserDetails) auth.getPrincipal();
+        Usuario usuario = userDetails.getUsuario();
 
-        return jwtService.generateToken(userDetails.getUsuario());
+        usuario.setUltimoAcesso(Instant.now());
+        usuarioRepository.save(usuario);
+
+        String token = jwtService.generateToken(userDetails.getUsuario());
+
+        List<String> roles = userDetails.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .toList();
+
+        return new LoginResponse(token, roles);
     }
 }

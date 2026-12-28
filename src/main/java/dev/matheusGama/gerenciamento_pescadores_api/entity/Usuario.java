@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -27,6 +28,8 @@ public class Usuario {
     private String password;
 
     private String name;
+
+    private Instant ultimoAcesso;
 
     @Enumerated(EnumType.STRING)
     private RoleUser role;

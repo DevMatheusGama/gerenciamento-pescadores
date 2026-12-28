@@ -6,6 +6,7 @@ import dev.matheusGama.gerenciamento_pescadores_api.security.CustomUserDetails;
 import dev.matheusGama.gerenciamento_pescadores_api.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,11 +34,16 @@ public class UsuarioController {
 
         Usuario user = usuario.getUsuario();
 
+        List<String> roles = usuario.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .toList();
+
         return ResponseEntity.ok(new UsuarioResponse(
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
-                user.getRole().toString()
+                user.getUltimoAcesso(),
+                roles
         ));
     }
 }
