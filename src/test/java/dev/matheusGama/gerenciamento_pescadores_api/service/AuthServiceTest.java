@@ -1,13 +1,13 @@
 
 package dev.matheusGama.gerenciamento_pescadores_api.service;
 
-import dev.matheusGama.gerenciamento_pescadores_api.dto.request.LoginRequest;
-import dev.matheusGama.gerenciamento_pescadores_api.dto.request.RegisterRequest;
-import dev.matheusGama.gerenciamento_pescadores_api.dto.response.RegisterResponse;
-import dev.matheusGama.gerenciamento_pescadores_api.entity.Usuario;
-import dev.matheusGama.gerenciamento_pescadores_api.enums.RoleUser;
-import dev.matheusGama.gerenciamento_pescadores_api.repository.UsuarioRepository;
-import dev.matheusGama.gerenciamento_pescadores_api.security.CustomUserDetails;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.auth.dto.request.LoginRequest;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.auth.dto.request.RegisterRequest;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.auth.dto.response.RegisterResponse;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.auth.service.AuthService;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.entity.Usuario;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.enums.RoleUser;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.repository.UsuarioRepository;
 import dev.matheusGama.gerenciamento_pescadores_api.security.JwtService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,7 +17,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

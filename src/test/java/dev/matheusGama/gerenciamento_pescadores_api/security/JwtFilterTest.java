@@ -1,6 +1,6 @@
 package dev.matheusGama.gerenciamento_pescadores_api.security;
 
-import dev.matheusGama.gerenciamento_pescadores_api.repository.UsuarioRepository;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.repository.UsuarioRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;

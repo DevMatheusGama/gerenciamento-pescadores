@@ -1,8 +1,8 @@
 package dev.matheusGama.gerenciamento_pescadores_api.security;
 
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import dev.matheusGama.gerenciamento_pescadores_api.entity.Usuario;
-import dev.matheusGama.gerenciamento_pescadores_api.repository.UsuarioRepository;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.entity.Usuario;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.repository.UsuarioRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
@@ -10,13 +10,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.List;
 
 @Component
 @RequiredArgsConstructor

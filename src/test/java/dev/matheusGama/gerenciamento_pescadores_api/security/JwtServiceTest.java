@@ -3,7 +3,7 @@ package dev.matheusGama.gerenciamento_pescadores_api.security;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import dev.matheusGama.gerenciamento_pescadores_api.entity.Usuario;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.entity.Usuario;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

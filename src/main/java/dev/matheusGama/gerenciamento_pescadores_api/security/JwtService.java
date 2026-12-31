@@ -3,7 +3,7 @@ package dev.matheusGama.gerenciamento_pescadores_api.security;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
-import dev.matheusGama.gerenciamento_pescadores_api.entity.Usuario;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.entity.Usuario;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 

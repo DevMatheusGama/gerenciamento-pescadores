@@ -1,7 +1,7 @@
 package dev.matheusGama.gerenciamento_pescadores_api.security;
 
-import dev.matheusGama.gerenciamento_pescadores_api.entity.Usuario;
-import dev.matheusGama.gerenciamento_pescadores_api.repository.UsuarioRepository;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.entity.Usuario;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

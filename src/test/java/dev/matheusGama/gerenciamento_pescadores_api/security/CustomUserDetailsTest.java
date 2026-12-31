@@ -1,7 +1,7 @@
 package dev.matheusGama.gerenciamento_pescadores_api.security;
 
-import dev.matheusGama.gerenciamento_pescadores_api.entity.Usuario;
-import dev.matheusGama.gerenciamento_pescadores_api.enums.RoleUser;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.entity.Usuario;
+import dev.matheusGama.gerenciamento_pescadores_api.modules.usuario.enums.RoleUser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
